@@ -1,0 +1,18 @@
+{
+  "repository": "yuxuan6426/CountyUkiyoe-Quiz",
+  "homepage": "https://yuxuan6426.github.io/CountyUkiyoe-Quiz/",
+  "description": "县城隐藏属性测试 · 从饭局、夜摊等 32 道生活题里随机抽 6 道，答 1 道就能翻卡。427 位图鉴人物，支持好友邀请、双人卡与离线计分复核。",
+  "topics": [
+    "countyukiyoe",
+    "github-pages",
+    "personality-quiz",
+    "qr-code",
+    "static-site",
+    "vanilla-javascript",
+    "quiz-game",
+    "chinese-culture",
+    "canvas",
+    "javascript",
+    "agent-friendly"
+  ]
+}

@@ -304,3 +304,26 @@ fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
   #pair-cards .duo-role { grid-template-columns: 1fr; padding: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
+#host { margin-bottom: 1rem; }
+#storage-note { margin: 1rem 0; color: var(--red); }
+.question-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 44px;
+  margin-top: .5rem;
+  font-size: .9rem;
+  color: var(--quiet);
+}
+#clear-answer {
+  background: transparent;
+  border: none;
+  padding: .6rem .2rem;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2rem;
+  min-height: 44px;
+  cursor: pointer;
+}

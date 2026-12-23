@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="194" viewBox="0 0 800 194" role="img" aria-labelledby="t">
+<title id="t">County Quiz · One answer, one character · q01:A  +  q03:B</title>
+<defs><pattern id="swiss-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<path d="M24 0H0V24" fill="none" stroke="#162033" stroke-width="1.5"/></pattern></defs>
+<rect width="800" height="194" fill="#0B1120"/>
+<rect x="1" y="1" width="798" height="192" fill="url(#swiss-grid)" stroke="#F8FAFC" stroke-width="1.5"/>
+<g fill="#F8FAFC" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+<rect x="35" y="32" width="10" height="10" fill="#F97316"/>
+<text x="57" y="44" font-size="17" font-weight="600" fill="#CBD5E1">One answer, one character</text>
+<text x="32" y="108" font-size="45" font-weight="650">County Quiz</text>
+<text x="35" y="157" fill="#F97316" font-size="18" font-weight="600" font-family="Consolas, Cascadia Code, monospace">q01:A  +  q03:B</text>
+</g>
+<path d="M507 25V169" fill="none" stroke="#475569"/>
+<g transform="translate(536 25)" fill="none" stroke="#F8FAFC" stroke-width="2" stroke-linecap="square">
+<g stroke="#F8FAFC" stroke-width="2.6" fill="none" stroke-linejoin="round"><path d="M21 78h116q-4 44-58 44T21 78ZM63 129h32M64 67l83-48M83 67l70-37"/><path d="M36 57c-13-13 12-16 0-29M53 57c-13-13 12-16 0-29" stroke="#F97316"/><path fill="#0B1120" d="M145 55h66v74h-66z"/><path d="M155 72h46m-46 10h27m-27 10h18M176 111l7 7 16-18" stroke="#F97316"/></g></g>
+</svg>

@@ -25,16 +25,15 @@ function makeCard(id, index) {
   const section = element('section', 'duo-role');
   const figure = element('figure');
   const image = element('img');
-  image.src = new URL(`gallery/characters/${card.slug}/portrait.jpg`, gallery);
-  image.dataset.backup = new URL(`portraits/${version}/${id}.jpg`, siteBase).href;
+  image.src = new URL(`portraits/${version}/${id}.jpg`, siteBase).href;
   image.alt = `${card.name}的图鉴肖像`;
   image.width = 864;
   image.height = 1152;
   image.decoding = 'async';
   const portraitLink = link('', cardUrl, 'portrait-link');
-  portraitLink.setAttribute('aria-label', `查看${card.name}的图鉴卡`);
+  portraitLink.setAttribute('aria-label', `查看${card.name}（${id}）的图鉴卡`);
   portraitLink.append(image);
-  figure.append(portraitLink, element('figcaption', '', index === 0 ? '发起方' : '应邀方'));
+  figure.append(portraitLink, element('figcaption', '', (index === 0 ? '发起方' : '应邀方') + ' · ' + id));
 
   const copy = element('div', 'duo-role-copy');
   const links = element('p', 'duo-links');
@@ -59,7 +58,7 @@ async function showPair() {
   shareData.id = 'share-data';
   shareData.textContent = JSON.stringify({
     kind: 'duo', title: '我们的县城人物卡', url: shareUrl.href, id: ids.join('-'),
-    roles: ids.map(id => cards[id].name),
+    roles: ids.map(id => cards[id].name), ordered: true,
   });
   document.body.append(shareData);
   await import('./share-invite.mjs');

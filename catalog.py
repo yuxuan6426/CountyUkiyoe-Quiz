@@ -28,12 +28,20 @@ def intro(card):
     return sentence if len(sentence) <= 130 else sentence[:129] + "…"
 
 
+def checked_portrait(path, digest):
+    content = path.read_bytes()
+    if sha256(content).hexdigest() != digest:
+        raise ValueError(f"Portrait differs from the pinned gallery: {path.parent.name}")
+    return content
+
+
 def load_catalog(source, src):
     gallery = Path(source) / "gallery"
     index = (gallery / "index.json").read_bytes()
     if sha256(index).hexdigest() != GALLERY_INDEX_SHA256:
         raise ValueError(f"Expected public CountyUkiyoe gallery commit {GALLERY_COMMIT}")
 
+    portraits = json.loads((src / "portrait-sha256.json").read_text(encoding="utf-8"))
     cards = {}
     for card in json.loads(index)["cards"]:
         if card.get("merged_into"):
@@ -52,7 +60,7 @@ def load_catalog(source, src):
 
     pools = json.loads((src / "pools.json").read_text(encoding="utf-8"))
     ids = [role_id for bucket in pools.values() for role_id in bucket]
-    if (len(cards) != 427 or set(pools) != STYLES.keys() or not all(pools.values())
+    if (len(cards) != 427 or portraits.keys() != cards.keys() or set(pools) != STYLES.keys() or not all(pools.values())
             or len(ids) != len(cards) or set(ids) != cards.keys()):
         raise ValueError("Every active gallery card must occur once in a populated quiz style")
 
@@ -71,4 +79,4 @@ def load_catalog(source, src):
         covered.update(styles)
     if covered != STYLES.keys():
         raise ValueError("Every quiz style must occur in the question bank")
-    return cards, pools, questions
+    return cards, pools, questions, portraits

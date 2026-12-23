@@ -12,7 +12,7 @@ from string import Template
 import subprocess
 from urllib.parse import urlsplit
 
-from catalog import load_catalog, STYLES
+from catalog import checked_portrait, load_catalog, STYLES
 from release_checks import check_vendored, finish_release, prepare_output
 from vendor.qrcodegen import QrCode
 
@@ -29,6 +29,7 @@ PAGES_ROOT = "https://yuxuan6426.github.io/"
 PAGES_GALLERY = PAGES_ROOT + "CountyUkiyoe/"
 PAGES_PLAY = PAGES_ROOT + "CountyUkiyoe-Play/"
 ASSETS = (
+    # Keep the old fallback URL available to clients with a cached release.
     "icon.png", "pair-invite.mjs", "portrait-fallback.mjs", "qrcode.mjs", "quiz-core.mjs",
     "quiz-entry.mjs", "share-invite.mjs", "share.jpg", "style.css",
 )
@@ -103,14 +104,10 @@ def result_path(version, ids):
     return f"{kind}/{version}/{'-'.join(sorted(ids))}/"
 
 
-def gallery_portrait_url(role, gallery_url):
-    return f'{gallery_url}gallery/characters/{role["slug"]}/portrait.jpg'
-
-
-def portrait(role_id, role, base, gallery_url, *, eager=False, versioned=False):
+def portrait(role_id, role, base, *, eager=False, versioned=False):
     loading = "eager" if eager else "lazy"
-    backup = gallery_portrait_path(role_id) if versioned else f"portraits/{role_id}.jpg"
-    return (f'<img src="{gallery_portrait_url(role, gallery_url)}" data-backup="{base}{backup}" '
+    local = gallery_portrait_path(role_id) if versioned else f"portraits/{role_id}.jpg"
+    return (f'<img src="{base}{local}" '
             f'alt="{escape(role["name"])}的图鉴肖像" '
             f'width="864" height="1152" loading="{loading}" decoding="async">')
 
@@ -133,16 +130,19 @@ def home(roles, gallery_url):
     prints = []
     for role_id, position in featured:
         role = roles[role_id]
-        image = linked_portrait(role, portrait(role_id, role, "./", gallery_url, eager=position == "center"), gallery_url)
+        image = linked_portrait(role, portrait(role_id, role, "./", eager=position == "center"), gallery_url)
         prints.append(f'<div class="print print-{position}">{image}<span>{escape(role["name"])}</span></div>')
     return f"""
+    <p id="storage-note" class="hint" role="status" hidden>浏览器未能保存进度。请留在本页完成答题。</p>
     <section id="landing" class="landing">
       <div class="intro">
         <p id="invite" class="invite" hidden></p>
+        <p id="bad-invite" class="invite" hidden>邀请编号缺失、冲突或已失效。请确认原链接，也可以单独答题。</p>
         <h1>你在县城<br>有什么<em>隐藏属性</em>？</h1>
         <p class="intro-copy">从饭局、夜市、同学群里抽几道题，翻一张县城人物卡。</p>
         <p class="start-row"><a class="button primary" id="start" href="#quiz">开始测评 <span aria-hidden="true">↗</span></a><span>每轮 6 题，答 1 题就能翻卡</span></p>
         <p class="hint">也可以喊朋友来，各翻一张卡。</p>
+        <p class="hint"><a id="walkthrough" href="./agent-guide.md">看懂计分和双人邀请 →</a></p>
         <noscript><p class="hint">开启 JavaScript 就能开始答题。</p></noscript>
       </div>
       <div class="hero-art">
@@ -154,6 +154,7 @@ def home(roles, gallery_url):
       </div>
     </section>
     <section id="quiz" class="question-sheet" aria-labelledby="question-title" hidden>
+      <p id="host" class="hint" hidden></p>
       <div class="question-top">
         <span id="scene" class="ticket"></span>
         <p id="progress"></p>
@@ -166,6 +167,10 @@ def home(roles, gallery_url):
           <button type="button" class="button quiet" id="previous">上一题</button>
           <button type="button" class="button quiet" id="next">跳过本题</button>
           <button type="submit" class="button primary" id="finish" disabled>翻开我的卡</button>
+        </div>
+        <div class="question-summary">
+          <span id="answered" role="status"></span>
+          <button type="button" id="clear-answer" hidden>清除本题选择</button>
         </div>
         <p class="hint" id="finish-hint">选一个答案就可以翻卡。</p>
       </form>
@@ -210,7 +215,7 @@ def invite_actions(base, role_id):
 def role_result(role_id, role, base, gallery_url):
     return f"""
     <article class="result role-result">
-      <figure class="result-portrait">{linked_portrait(role, portrait(role_id, role, base, gallery_url, eager=True), gallery_url)}
+      <figure class="result-portrait">{linked_portrait(role, portrait(role_id, role, base, eager=True), gallery_url)}
         <figcaption>图鉴原型 {role_id} · {escape(role["name"])}</figcaption>
       </figure>
       <div class="result-copy">
@@ -238,8 +243,8 @@ def duo_result(ids, roles, pair, version, base, gallery_url):
         side = f"第 {index} 位 · " if ids[0] == ids[1] else ""
         cards.append(f"""
         <section class="duo-role">
-          <figure>{linked_portrait(role, portrait(role_id, role, base, gallery_url), gallery_url)}
-            <figcaption>{escape(role["name"])}</figcaption>
+          <figure>{linked_portrait(role, portrait(role_id, role, base), gallery_url)}
+            <figcaption>图鉴原型 {role_id} · {escape(role["name"])}</figcaption>
           </figure>
           <div class="duo-role-copy">
             <h2>{side}{escape(role["title"])}</h2>
@@ -296,7 +301,7 @@ def gallery_portrait_path(role_id):
 
 
 def gallery_result(role_id, role, base, gallery_url):
-    image = portrait(role_id, role, base, gallery_url, eager=True, versioned=True)
+    image = portrait(role_id, role, base, eager=True, versioned=True)
     return f"""
     <article class="result role-result">
       <figure class="result-portrait">
@@ -382,7 +387,7 @@ def build(output, site_url, play_url, gallery_source, gallery=None, gallery_url=
     })
     output = prepare_output(ROOT, output)
     deck = load_deck()
-    cards, pools, questions = load_catalog(gallery_source, SRC)
+    cards, pools, questions, portrait_pins = load_catalog(gallery_source, SRC)
     if gallery:
         verify_gallery(deck, gallery)
     site_url = web_base(site_url)
@@ -405,7 +410,7 @@ def build(output, site_url, play_url, gallery_source, gallery=None, gallery_url=
         expected.append(relative)
     for role_id, role in cards.items():
         original = Path(gallery_source) / "gallery" / "characters" / role["slug"] / "portrait.jpg"
-        shutil.copyfile(original, output / gallery_portrait_path(role_id))
+        (output / gallery_portrait_path(role_id)).write_bytes(checked_portrait(original, portrait_pins[role_id]))
         expected.append(gallery_portrait_path(role_id))
     shutil.copyfile(SRC / "assets/style.css", output / "assets/style-v2.css")
     for name in ("LICENSE", "ASSET-LICENSE.md", "THIRD-PARTY-NOTICES.md"):
@@ -436,7 +441,7 @@ def build(output, site_url, play_url, gallery_source, gallery=None, gallery_url=
         write_page(output, path, template, site_url, play_url, gallery_url, base=base,
                    title=f'{role["title"]}｜{TITLE}', description=role["line"],
                    content=content, script="share-invite.mjs",
-                   og=(gallery_portrait_url(role, gallery_url), 864, 1152, f'{role["name"]}的图鉴肖像'),
+                   og=(f"portraits/{role_id}.jpg", 864, 1152, f'{role["name"]}的图鉴肖像'),
                    stylesheet="style.css?v=invite")
 
     for pair_key, pair in deck["pairs"].items():
@@ -457,7 +462,7 @@ def build(output, site_url, play_url, gallery_source, gallery=None, gallery_url=
         write_page(output, path, template, site_url, play_url, gallery_url, base=base,
                    title=f'{role["name"]}｜{TITLE}', description=role["intro"],
                    content=content, script="share-invite.mjs", stylesheet="style-v2.css?v=invite",
-                   og=(gallery_portrait_url(role, gallery_url),
+                   og=(gallery_portrait_path(role_id),
                        864, 1152, f'{role["name"]}的图鉴肖像'))
 
     pair_base = "../../"

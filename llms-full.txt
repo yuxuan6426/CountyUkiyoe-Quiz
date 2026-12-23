@@ -1,0 +1,77 @@
+# CountyUkiyoe-Quiz
+
+> Dinner is in half an hour and nobody has booked. Call a regular spot, check the budget or walk in? Pick a move to draw a character.
+
+- [Repository](https://github.com/yuxuan6426/CountyUkiyoe-Quiz)
+- [中英文任务指南](https://yuxuan6426.github.io/CountyUkiyoe-Quiz/guide/)
+- [English guide](https://yuxuan6426.github.io/CountyUkiyoe-Quiz/guide/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/CountyUkiyoe-Quiz/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/CountyUkiyoe-Quiz/agent.json)
+- [Extended context](https://yuxuan6426.github.io/CountyUkiyoe-Quiz/llms-full.txt)
+
+饭局还有半小时，群里才想起订桌。你会找熟人、算预算，还是直接过去？选一个做法，翻张人物卡。
+
+Node.js 22+ · node tools/reuse.mjs list · node tools/reuse.mjs show dinner
+用公开样题和四位编号，保留作答顺序。不要收集真实答卷、代发邀请或把示例卡当作确定结果。 Use public examples and four-digit IDs. Preserve question order. Do not collect real responses, send invitations or treat an example as a guaranteed draw.
+
+## dinner · 饭局没订桌，四个选项分别通向哪组人？ / Which group does each dinner choice lead to?
+
+[src/questions.json](https://github.com/yuxuan6426/CountyUkiyoe-Quiz/blob/main/src/questions.json#L2)
+node tools/reuse.mjs show dinner
+按题库顺序列出四种做法、分组和可抽人数。 List the four actions, groups and number of possible cards in order.
+A 牵线搭桥 49，B 理清流程 95，C 暖场接话 78，D 先试再说 43。0055 是 A 的一个例子。 A connects 49, B plans 95, C warms up 78 and D tries 43. Card 0055 is one possible A draw.
+
+## lights · 夜市灯串没亮，谁来协调分工？ / Who coordinates the night market team?
+
+[src/questions.json](https://github.com/yuxuan6426/CountyUkiyoe-Quiz/blob/main/src/questions.json#L3)
+node tools/reuse.mjs show lights
+看清四种分工对应的分组，保留四个选项顺序。 Match each action to a group in the original order.
+A 动手解决 29，B 观察线索 48，C 现场协调 19，D 守住分寸 66。C 分配看摊、借灯和调整位置三件事。 A fixes 29, B observes 48, C coordinates 19 and D sets boundaries 66. C splits the work of minding the stall, borrowing a lamp and rearranging it.
+
+## tie · 两票打平，谁来决定？ / What breaks a tie?
+
+[src/assets/quiz-core.mjs](https://github.com/yuxuan6426/CountyUkiyoe-Quiz/blob/main/src/assets/quiz-core.mjs#L12)
+node tools/reuse.mjs show tie
+饭局选 A，同学群选 B。交换这两道题的位置，观察最后一票。 Choose A at dinner and B in the reunion chat. Reverse the order and compare.
+两组各一票。最后投给理清流程就从 95 人中抽，反过来从牵线搭桥组的 49 人中抽。 Each group gets one vote. Planning last leaves 95 possible draws. Connecting last leaves 49.
+
+## skip · 只答一道就能翻卡吗？ / Can I stop after one answer?
+
+[src/assets/quiz-entry.mjs](https://github.com/yuxuan6426/CountyUkiyoe-Quiz/blob/main/src/assets/quiz-entry.mjs#L51)
+node tools/reuse.mjs show skip
+用短横线标记没答的题，查看最终有效票数。 Represent a skipped choice with a dash and count valid votes.
+第一轮一票，牵线搭桥。全部清空后没有分组，不能翻卡。 One vote selects the connector group. All blank gives no group and disables the draw.
+
+## invite · 发邀请和发结果有什么区别？ / What does an invitation reveal?
+
+[tools/round.mjs](https://github.com/yuxuan6426/CountyUkiyoe-Quiz/blob/main/tools/round.mjs#L46)
+node tools/reuse.mjs show invite
+分别打开邀请、双人结果与旧版归档。 Distinguish an invite, a completed pair and a historical pair.
+?with=0055#quiz 只有发起人。duo/v2/?a=0055&b=0190 显示双方，均不携带答案。 ?with=0055#quiz has only the host. duo/v2/?a=0055&b=0190 shows both. Neither includes answers.
+
+## names · 两张陆国富怎么区分？ / How do you tell the two Lu Guofu cards apart?
+
+[src/assets/pair-invite.mjs](https://github.com/yuxuan6426/CountyUkiyoe-Quiz/blob/main/src/assets/pair-invite.mjs#L21)
+node tools/reuse.mjs show names
+用双方的四位编号定位各自的图鉴页。 Use both four-digit IDs to find the corresponding gallery profiles.
+0005 发起，2978 应邀，v1 没有这组。两张画像都叫县城陆国富。 Host 0005 and guest 2978 share the name 县城陆国富. No v1 entry exists.
+
+## poster · 邀请海报的二维码通向哪里？ / Where does an invitation QR code lead?
+
+[src/assets/share-invite.mjs](https://github.com/yuxuan6426/CountyUkiyoe-Quiz/blob/main/src/assets/share-invite.mjs#L270)
+node tools/reuse.mjs show poster
+区分结果卡的地址和新邀请地址，检查二维码是否重新生成。 Trace the result and invitation URLs and check when the QR code is rebuilt.
+邀请海报根据 data.invite 重新生成码。单人结果海报保留原卡地址，扫码无需重答。 Invitation QR codes are rebuilt from data.invite. A result poster points to its original card without another round.
+
+## portraits · 怎样核对 427 张原图？ / How can I check all 427 portraits?
+
+[catalog.py](https://github.com/yuxuan6426/CountyUkiyoe-Quiz/blob/main/catalog.py#L31)
+node tools/reuse.mjs show portraits
+确认每张图片与公开版本的摘要相符，分开处理旧版八张。 Check the published digests for the new portraits and keep the earlier eight separate.
+新版图在构建时逐张对照 src/portrait-sha256.json 和 6c4154d。旧版沿用 src/deck.json。 The build compares new portrait bytes with src/portrait-sha256.json for 6c4154d. Older ones use src/deck.json.
+
+32 道原创生活题，8 组共 427 位图鉴人物。新版肖像取自图鉴快照 6c4154d，旧版 8 张卡沿用 0823c12。 32 original scenarios and 427 characters in eight groups. New portraits use gallery snapshot 6c4154d. Eight earlier cards use 0823c12.
+
+这是一款聚会游戏。同组里随机翻卡，朋友只能从链接看到公开的卡号。请勿用它推断真实身份或做心理评估。 A party game. The draw within a group is random. Links use public card IDs. Do not use this for identification or psychological assessment.
+
+肖像原图 · 县城浮世绘人物图鉴 / yuxuan6426 · CC BY-NC-ND 4.0。测评代码与原创题目采用 AGPL-3.0-only。 Portraits by 县城浮世绘人物图鉴 / yuxuan6426, CC BY-NC-ND 4.0. Quiz code and original questions under AGPL-3.0-only.

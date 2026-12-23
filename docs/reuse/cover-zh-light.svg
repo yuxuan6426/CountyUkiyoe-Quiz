@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="194" viewBox="0 0 800 194" role="img" aria-labelledby="t">
+<title id="t">县城隐藏属性测试 · 答一道题，翻一张人物卡 · q01:A  +  q03:B</title>
+<defs><pattern id="swiss-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<path d="M24 0H0V24" fill="none" stroke="#F1F5F9" stroke-width="1.5"/></pattern></defs>
+<rect width="800" height="194" fill="#FFFFFF"/>
+<rect x="1" y="1" width="798" height="192" fill="url(#swiss-grid)" stroke="#0F172A" stroke-width="1.5"/>
+<g fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+<rect x="35" y="32" width="10" height="10" fill="#C2410C"/>
+<text x="57" y="44" font-size="17" font-weight="600" fill="#334155">答一道题，翻一张人物卡</text>
+<text x="32" y="108" font-size="45" font-weight="650">县城隐藏属性测试</text>
+<text x="35" y="157" fill="#C2410C" font-size="18" font-weight="600" font-family="Consolas, Cascadia Code, monospace">q01:A  +  q03:B</text>
+</g>
+<path d="M507 25V169" fill="none" stroke="#CBD5E1"/>
+<g transform="translate(536 25)" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="square">
+<g stroke="#0F172A" stroke-width="2.6" fill="none" stroke-linejoin="round"><path d="M21 78h116q-4 44-58 44T21 78ZM63 129h32M64 67l83-48M83 67l70-37"/><path d="M36 57c-13-13 12-16 0-29M53 57c-13-13 12-16 0-29" stroke="#C2410C"/><path fill="#FFFFFF" d="M145 55h66v74h-66z"/><path d="M155 72h46m-46 10h27m-27 10h18M176 111l7 7 16-18" stroke="#C2410C"/></g></g>
+</svg>

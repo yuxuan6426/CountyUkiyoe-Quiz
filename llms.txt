@@ -1,0 +1,15 @@
+# CountyUkiyoe-Quiz
+
+> Dinner is in half an hour and nobody has booked. Call a regular spot, check the budget or walk in? Pick a move to draw a character.
+
+- [Repository](https://github.com/yuxuan6426/CountyUkiyoe-Quiz)
+- [中英文任务指南](https://yuxuan6426.github.io/CountyUkiyoe-Quiz/guide/)
+- [English guide](https://yuxuan6426.github.io/CountyUkiyoe-Quiz/guide/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/CountyUkiyoe-Quiz/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/CountyUkiyoe-Quiz/agent.json)
+- [Extended context](https://yuxuan6426.github.io/CountyUkiyoe-Quiz/llms-full.txt)
+
+饭局还有半小时，群里才想起订桌。你会找熟人、算预算，还是直接过去？选一个做法，翻张人物卡。
+
+Node.js 22+ · node tools/reuse.mjs list · node tools/reuse.mjs show dinner
+用公开样题和四位编号，保留作答顺序。不要收集真实答卷、代发邀请或把示例卡当作确定结果。 Use public examples and four-digit IDs. Preserve question order. Do not collect real responses, send invitations or treat an example as a guaranteed draw.

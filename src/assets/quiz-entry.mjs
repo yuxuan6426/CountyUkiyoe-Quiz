@@ -1,13 +1,10 @@
 import deck from './questions-v2.mjs';
-import { drawQuestions, pickRole, quizResultUrl, restoreRound, ROUND_SIZE } from './quiz-core.mjs';
-import { addPortraitFallback } from './portrait-fallback.mjs';
-
-document.querySelectorAll('.hero-art img[data-backup]').forEach(addPortraitFallback);
-
+import { drawQuestions, pickRole, quizResultUrl, readRole, restoreRound, ROUND_SIZE } from './quiz-core.mjs';
 const byId = id => document.getElementById(id);
 const siteBase = new URL('../', import.meta.url);
-const requestedInviter = new URLSearchParams(location.search).get('with');
-const inviter = Object.hasOwn(deck.roles, requestedInviter) ? requestedInviter : null;
+const params = new URLSearchParams(location.search);
+const inviter = readRole(params, 'with', deck.roles);
+const invalidInvite = params.has('with') && !inviter;
 const draftKey = ['county-quiz', deck.version, inviter ?? 'solo'].join(':');
 const questionsById = new Map(deck.questions.map(question => [question.id, question]));
 const landing = byId('landing');
@@ -31,8 +28,9 @@ function loadDraft() {
 function saveDraft() {
   try {
     sessionStorage.setItem(draftKey, JSON.stringify(round));
+    byId('storage-note').hidden = true;
   } catch {
-    // The current page still works when the browser restricts session storage.
+    byId('storage-note').hidden = false;
   }
 }
 
@@ -52,7 +50,10 @@ function optionLabel(text, choice, selected) {
 
 function updateControls() {
   const { answers, index } = round;
-  const hasAnswer = answers.some(answer => answer !== null);
+  const count = answers.filter(answer => answer !== null).length;
+  const hasAnswer = count > 0;
+  byId('answered').textContent = '已选 ' + count + ' / ' + ROUND_SIZE + ' 题';
+  byId('clear-answer').hidden = answers[index] === null;
   next.hidden = index === ROUND_SIZE - 1;
   next.textContent = answers[index] === null ? '跳过本题' : '下一题';
   finish.disabled = !hasAnswer;
@@ -79,7 +80,11 @@ function renderQuestion() {
 }
 
 function renderRoute() {
-  const answering = location.hash === '#quiz';
+  const answering = !invalidInvite && location.hash === '#quiz';
+  if (inviter) {
+    byId('host').textContent = '与「' + deck.roles[inviter] + ' · ' + inviter + '」翻双人卡';
+    byId('host').hidden = false;
+  }
   landing.hidden = answering;
   quiz.hidden = !answering;
   if (answering) {
@@ -91,10 +96,16 @@ function renderRoute() {
     return;
   }
   const start = byId('start');
+  if (invalidInvite) {
+    byId('bad-invite').hidden = false;
+    start.href = new URL('#quiz', siteBase);
+    start.firstChild.textContent = '单独答题 ';
+    return;
+  }
   start.firstChild.textContent = round ? '继续答题 ' : '开始测评 ';
   if (inviter) {
     const invite = byId('invite');
-    invite.textContent = '「' + deck.roles[inviter] + '」邀请你一起翻卡';
+    invite.textContent = '「' + deck.roles[inviter] + ' · ' + inviter + '」邀请你一起翻卡';
     invite.hidden = false;
   }
 }
@@ -104,6 +115,13 @@ byId('question-form').addEventListener('change', event => {
   round.answers[round.index] = Number(event.target.value);
   saveDraft();
   updateControls();
+});
+
+byId('clear-answer').addEventListener('click', () => {
+  if (!round || finishing) return;
+  round.answers[round.index] = null;
+  saveDraft();
+  renderQuestion();
 });
 
 previous.addEventListener('click', () => {
@@ -128,7 +146,7 @@ next.addEventListener('click', () => {
 let finishing = false;
 byId('question-form').addEventListener('submit', event => {
   event.preventDefault();
-  if (!round || finishing) return;
+  if (!round || finishing || invalidInvite) return;
   const questions = round.ids.map(id => questionsById.get(id));
   const role = pickRole(questions, round.answers, deck.pools);
   if (!role) return;
@@ -144,7 +162,9 @@ byId('question-form').addEventListener('submit', event => {
 
 function loadPage() {
   const url = new URL(location.href);
-  if (url.searchParams.has('new')) {
+  if (invalidInvite) {
+    round = null;
+  } else if (url.searchParams.has('new')) {
     try {
       sessionStorage.removeItem(draftKey);
     } catch {

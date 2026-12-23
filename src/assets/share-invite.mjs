@@ -1,5 +1,3 @@
-import { addPortraitFallback } from './portrait-fallback.mjs';
-
 const byId = id => document.getElementById(id);
 const data = JSON.parse(byId('share-data').textContent);
 const shareStatus = byId('share-status');
@@ -12,9 +10,11 @@ const copyButton = byId('copy-link');
 const posterButton = byId('poster-open');
 const isPair = data.kind === 'duo';
 const invitation = isPair ? '喊上朋友，各翻一张县城人物卡。' : '你会翻到哪位县城人物？点开也测一张。';
+const ids = data.id.split('-');
+const caption = i => data.ordered ? (i === 0 ? '发起方' : '应邀方') : '图鉴原型';
 const shareText = isPair
-  ? `我们在县城隐藏属性测试翻到了「${data.roles[0]}」和「${data.roles[1]}」。\n${invitation}`
-  : `我在县城隐藏属性测试翻到了「${data.role}」。\n${invitation}`;
+  ? `我们在县城隐藏属性测试翻到了${caption(0)}「${data.roles[0]} · ${ids[0]}」和${caption(1)}「${data.roles[1]} · ${ids[1]}」。\n${invitation}`
+  : `我在县城隐藏属性测试翻到了「${data.role} · ${data.id}」。\n${invitation}`;
 const shareCopy = `${shareText}\n\n${data.url}`;
 const posters = new Map();
 let activePoster;
@@ -125,17 +125,21 @@ function createPoster(info, portraits) {
       const x = 75 + index * 353;
       drawPortrait(ctx, image, x, 205, 337, 449);
       ctx.fillStyle = ink;
-      ctx.font = '700 36px ' + display;
-      writeLines(ctx, info.roles[index], x, 679, 337, 44);
+      ctx.font = '700 22px ' + sans;
+      ctx.fillText(caption(index) + ' · ' + ids[index], x, 669);
+      ctx.font = '700 32px ' + display;
+      writeLines(ctx, info.roles[index], x, 705, 337, 37);
     });
   } else {
     drawPortrait(ctx, portraits[0], 75, 205, 417, 556);
     ctx.fillStyle = red;
     ctx.font = '700 27px ' + sans;
-    ctx.fillText(info.isInvite ? '邀请你一起翻卡' : '我翻到的县城人物', 520, 256);
+    ctx.fillText(info.isInvite ? '邀请你一起翻卡' : '我翻到的县城人物', 520, 235, 245);
+    ctx.font = '22px ' + sans;
+    ctx.fillText('图鉴原型 · ' + info.id, 520, 278);
     ctx.fillStyle = ink;
     ctx.font = '700 46px ' + display;
-    const nameEnd = writeLines(ctx, info.role, 520, 310, 245, 60);
+    const nameEnd = writeLines(ctx, info.role, 520, 333, 245, 60);
     ctx.fillStyle = red;
     ctx.font = '700 29px ' + sans;
     writeLines(ctx, info.detail, 520, nameEnd + 24, 245, 37);
@@ -150,11 +154,13 @@ function createPoster(info, portraits) {
   ctx.setLineDash([]);
   ctx.fillStyle = ink;
   ctx.font = '700 36px ' + display;
-  ctx.fillText(info.isInvite ? '扫码接受邀请' : '扫码翻一张县城人物卡', 75, 838);
+  ctx.fillText(info.isInvite ? '扫码接受邀请' : '扫码看这张人物卡', 75, 838);
   ctx.font = '25px ' + sans;
-  ctx.fillText(info.isInvite ? '答完就能生成你们的双人卡' : '答一道题就能翻卡', 75, 900);
+  ctx.fillText(info.isInvite ? '答完就能生成你们的双人卡' : (isPair ? '打开同一张双人卡' : '从这张卡也能邀请好友'), 75, 900);
   ctx.font = '20px ' + sans;
-  ctx.fillText('肖像：县城浮世绘人物图鉴 · yuxuan6426', 75, 1002, 450);
+  ctx.fillText('肖像来自县城浮世绘人物图鉴 · yuxuan6426', 75, 962, 460);
+  ctx.fillText('github.com/yuxuan6426/CountyUkiyoe', 75, 992, 460);
+  ctx.fillText('CC BY-NC-ND 4.0 · 原图', 75, 1022, 460);
   drawQR(ctx, info.qr, 555, 820, 210);
 
   return new Promise((resolve, reject) => {
@@ -163,28 +169,11 @@ function createPoster(info, portraits) {
 }
 
 const displayedPortraits = [...document.querySelectorAll('.result-portrait img, .duo-role img')];
-displayedPortraits.forEach(addPortraitFallback);
 
-async function portraitForPoster(image) {
-  if (new URL(image.src).origin === location.origin) {
-    await image.decode();
-    return image;
-  }
-  const portrait = new Image();
-  portrait.crossOrigin = 'anonymous';
-  portrait.src = image.src;
-  try {
-    await portrait.decode();
-  } catch (error) {
-    if (!image.dataset.backup) throw error;
-    portrait.src = image.dataset.backup;
-    await portrait.decode();
-  }
-  return portrait;
-}
 
 async function makePoster(info) {
-  const portraits = await Promise.all(displayedPortraits.map(portraitForPoster));
+  const portraits = displayedPortraits;
+  await Promise.all(portraits.map(image => image.decode()));
   if (!info.qr) {
     const { default: qrcode } = await import('./qrcode.mjs');
     const code = qrcode(0, 'M');
@@ -272,7 +261,7 @@ if (data.invite) {
     byId('invite-online-tools').hidden = false;
     byId('copy-invite').focus();
   });
-  const message = `我翻到了「${data.role}」。点开邀请也翻一张，看看我们的双人卡！\n\n${data.invite}`;
+  const message = `我翻到了「${data.role} · ${data.id}」。点开邀请也翻一张，看看我们的双人卡！\n\n${data.invite}`;
   byId('copy-invite').addEventListener('click', () => copyText(message, byId('invite-copy'),
     byId('invite-manual'), byId('invite-status'), '邀请文案'));
   byId('invite-poster').addEventListener('click', () => {

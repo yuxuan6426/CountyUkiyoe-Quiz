@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN" prefix="og: https://ogp.me/ns#">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;self&#x27;">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5db79">
+  <title>县城隐藏属性测试</title>
+  <meta name="description" content="每次抽六道县城生活题，答一道就能翻开你的人物卡。也可以约朋友一起翻卡。">
+  <link rel="canonical" href="https://yuxuan6426.github.io/CountyUkiyoe-Quiz/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="县城隐藏属性测试">
+  <meta property="og:description" content="每次抽六道县城生活题，答一道就能翻开你的人物卡。也可以约朋友一起翻卡。">
+  <meta property="og:url" content="https://yuxuan6426.github.io/CountyUkiyoe-Quiz/">
+  <meta property="og:image" content="https://yuxuan6426.github.io/CountyUkiyoe-Quiz/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="县城隐藏属性测试">
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="stylesheet" href="./assets/style-v2.css?v=682459c92e0d8aff">
+  <script type="module" src="./assets/quiz-entry.mjs?v=682459c92e0d8aff"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="./">县城浮世绘</a>
+      <a class="mast-link" href="https://yuxuan6426.github.io/CountyUkiyoe/">翻人物图鉴 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    
+    <p id="storage-note" class="hint" role="status" hidden>浏览器未能保存进度。请留在本页完成答题。</p>
+    <section id="landing" class="landing">
+      <div class="intro">
+        <p id="invite" class="invite" hidden></p>
+        <p id="bad-invite" class="invite" hidden>邀请编号缺失、冲突或已失效。请确认原链接，也可以单独答题。</p>
+        <h1>你在县城<br>有什么<em>隐藏属性</em>？</h1>
+        <p class="intro-copy">从饭局、夜市、同学群里抽几道题，翻一张县城人物卡。</p>
+        <p class="start-row"><a class="button primary" id="start" href="#quiz">开始测评 <span aria-hidden="true">↗</span></a><span>每轮 6 题，答 1 题就能翻卡</span></p>
+        <p class="hint">也可以喊朋友来，各翻一张卡。</p>
+        <p class="hint"><a id="walkthrough" href="./guide/">看懂计分和双人邀请 →</a></p>
+        <noscript><p class="hint">开启 JavaScript 就能开始答题。</p></noscript>
+      </div>
+      <div class="hero-art">
+        <div class="portrait-stage">
+          <div class="print print-left"><a class="portrait-link" href="https://yuxuan6426.github.io/CountyUkiyoe/site/character.html?card=1105-county-hype-bro" aria-label="查看县城气氛哥的图鉴卡"><img src="./portraits/1105.jpg" alt="县城气氛哥的图鉴肖像" width="864" height="1152" loading="lazy" decoding="async"></a><span>县城气氛哥</span></div><div class="print print-right"><a class="portrait-link" href="https://yuxuan6426.github.io/CountyUkiyoe/site/character.html?card=1053-county-sweeping-monk" aria-label="查看县城扫地僧的图鉴卡"><img src="./portraits/1053.jpg" alt="县城扫地僧的图鉴肖像" width="864" height="1152" loading="lazy" decoding="async"></a><span>县城扫地僧</span></div><div class="print print-center"><a class="portrait-link" href="https://yuxuan6426.github.io/CountyUkiyoe/site/character.html?card=0206-grilled-noodle-vendor" aria-label="查看县城烤冷面摊主的图鉴卡"><img src="./portraits/0206.jpg" alt="县城烤冷面摊主的图鉴肖像" width="864" height="1152" loading="eager" decoding="async"></a><span>县城烤冷面摊主</span></div>
+          <div class="hero-stamp" aria-hidden="true">熟人局<br>验明正身</div>
+        </div>
+        <p>选自<a href="https://yuxuan6426.github.io/CountyUkiyoe/">县城浮世绘人物图鉴</a></p>
+      </div>
+    </section>
+    <section id="quiz" class="question-sheet" aria-labelledby="question-title" hidden>
+      <p id="host" class="hint" hidden></p>
+      <div class="question-top">
+        <span id="scene" class="ticket"></span>
+        <p id="progress"></p>
+      </div>
+      <div id="progress-track" class="progress-track" aria-hidden="true"></div>
+      <h1 id="question-title" tabindex="-1"></h1>
+      <form id="question-form">
+        <fieldset><legend class="visually-hidden">你会先怎么做？</legend><div id="options"></div></fieldset>
+        <div class="question-controls">
+          <button type="button" class="button quiet" id="previous">上一题</button>
+          <button type="button" class="button quiet" id="next">跳过本题</button>
+          <button type="submit" class="button primary" id="finish" disabled>翻开我的卡</button>
+        </div>
+        <div class="question-summary">
+          <span id="answered" role="status"></span>
+          <button type="button" id="clear-answer" hidden>清除本题选择</button>
+        </div>
+        <p class="hint" id="finish-hint">选一个答案就可以翻卡。</p>
+      </form>
+    </section>
+    
+  </main>
+  <footer class="wrap footer">
+    <p>县城浮世绘人物图鉴 · yuxuan6426<br><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hans">肖像许可</a> <span aria-hidden="true">/</span> <a href="https://github.com/yuxuan6426/CountyUkiyoe-Quiz">测评源码</a></p>
+    <p><a href="https://yuxuan6426.github.io/CountyUkiyoe-Play/">可以试试县城浮世绘 · 领卡处 ↗</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>县城隐藏属性测试</title>
+<meta name="description" content="饭局还有半小时，群里才想起订桌。你会找熟人、算预算，还是直接过去？选一个做法，翻张人物卡。">
+<link rel="stylesheet" href="styles.css">
+<script src="course.js" defer></script>
+<script src="entries.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story"><span lang="zh-CN" class="zh">跳到正文</span><span lang="en" class="en">Skip to content</span></a>
+<header class="mast"><nav class="shell">
+<a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 15h26q-2 12-13 12T4 15Zm8 15h11M13 11l18-8M18 12l14-4"/><path d="M4 8h6m-3-3v6" stroke="var(--accent)"/></g></svg><span>县城翻卡局</span></a>
+<div class="links"><a href="#banquet"><span lang="zh-CN" class="zh">先试一题</span><span lang="en" class="en">Try a scene</span></a><a href="#tie"><span lang="zh-CN" class="zh">看票数</span><span lang="en" class="en">Tally</span></a><a href="#seats"><span lang="zh-CN" class="zh">邀朋友</span><span lang="en" class="en">Invite</span></a><a href="#find"><span lang="zh-CN" class="zh">查用法</span><span lang="en" class="en">Reuse</span></a></div>
+<div class="switches"><a href="https://github.com/yuxuan6426/CountyUkiyoe-Quiz" aria-label="GitHub">GitHub ↗</a>
+<button id="language" data-i18n="switch" aria-label="Switch language / 切换语言">EN</button>
+<button id="theme" data-i18n="theme" aria-label="Switch theme / 切换配色">深色</button></div>
+</nav></header>
+<main id="story">
+<section id="banquet" class="shell supper">
+ <div class="counter">
+  <div class="line service"><span class="eyebrow"><span lang="zh-CN" class="zh">县城隐藏属性测试</span><span lang="en" class="en">County character quiz</span></span><span class="slot"><span id="clock"></span><svg viewBox="0 0 76 23" width="76" height="23" aria-hidden="true"><path d="m1 12h72m-9-7 9 7-9 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="time-end"></span></span></div>
+  <h1><span id="moment"></span><br><span id="dilemma"></span></h1>
+  <p class="lead-quiz"><span lang="zh-CN" class="zh">聚会等人时，拿手机一起翻张县城人物卡。正式开局会从 32 道生活题里抽 6 道，答 1 道就能翻卡。</span><span lang="en" class="en">Pass a phone around while you wait for friends. Each round draws six of 32 everyday dilemmas. One answer is enough to get a character card.</span></p>
+  <div class="line switch-scene" role="group" data-label="选择试题|Choose a scene">
+    <span><span lang="zh-CN" class="zh">先试一道</span><span lang="en" class="en">Try a scene</span></span>
+    <button id="dinner"><span class="serial">01</span><span lang="zh-CN" class="zh">临时饭局</span><span lang="en" class="en">Dinner</span></button>
+    <button id="lights"><span class="serial">02</span><span lang="zh-CN" class="zh">夜市点灯</span><span lang="en" class="en">Night market</span></button>
+  </div>
+  <p id="sample-title"></p>
+  <div id="dish-options" role="group" aria-labelledby="sample-title"></div>
+ </div>
+ <div class="tray">
+  <article class="check">
+    <div class="check-cap"><span><span lang="zh-CN" class="zh">县城浮世绘</span><span lang="en" class="en">County portraits</span></span><span id="table-no"></span></div>
+    <div class="slip">
+     <div class="portrait-wrap">
+      <a id="guest-card" href="../r/v2/0055/">
+       <img id="dish-art" width="864" height="1152" alt="县城人脉哥">
+       <span><span lang="zh-CN" class="zh">打开人物卡</span><span lang="en" class="en">See card</span></span> <span aria-hidden="true">↗</span>
+      </a>
+     </div>
+     <div class="who" aria-live="polite" aria-atomic="true">
+      <span id="bill-id" class="serial"></span>
+      <h2 id="role-title"></h2>
+      <p id="why-this"></p>
+      <span id="stamp"></span>
+     </div>
+    </div>
+    <p class="draw-note" id="draw-note"></p>
+    <div class="line receipt-end">
+     <span><span lang="zh-CN" class="zh">试题示例，与你的正式答卷分开</span><span lang="en" class="en">A preview, separate from your round</span></span>
+     <svg viewBox="0 0 81 24" width="81" height="24" aria-hidden="true"><path stroke="currentColor" stroke-width="22" stroke-dasharray="2 3 2 2 5 2 1 3 4 2 3 3 1 2 1 4 5 3 1 2 3 4" d="M0 12h81"/></svg>
+    </div>
+  </article>
+  <div class="actions play-row">
+   <a class="cta primary" href="../#quiz"><span lang="zh-CN" class="zh">开始一局</span><span lang="en" class="en">Play in Chinese</span> ↗</a>
+   <a class="learn-link" href="#tie"><span lang="zh-CN" class="zh">两票一样怎么算？</span><span lang="en" class="en">What breaks a tie?</span> ↓</a>
+  </div>
+  <p class="byline"><a href="../ASSET-LICENSE.md"><span lang="zh-CN" class="zh">图鉴原画</span><span lang="en" class="en">Original portraits</span></a> · yuxuan6426 · CC BY-NC-ND 4.0</p>
+ </div>
+</section>
+
+<section id="tie" class="kitchen">
+ <div class="shell split breath">
+  <div>
+   <span class="eyebrow"><span lang="zh-CN" class="zh">两次选择 · 一张卡</span><span lang="en" class="en">Two choices, one card</span></span>
+   <h2><span lang="zh-CN" class="zh">两票打平，换个顺序呢？</span><span lang="en" class="en">Two votes. What changes if you reverse them?</span></h2>
+   <p><span lang="zh-CN" class="zh">饭局里你先问熟人有没有桌，班群里你发两个时间让大家选。一票牵线，一票计划。并列第一时，看这几组里哪一组最后得到一票。</span><span lang="en" class="en">You call a restaurant owner for a table. In the class chat you suggest two dates for a reunion. That’s one vote for connecting and one for planning. The last vote among the leaders breaks the tie.</span></p>
+   <p><span lang="zh-CN" class="zh">试着调换两道题。跳过的题不计票，全部跳过就没有结果。</span><span lang="en" class="en">Switch the order below. A skip adds no votes. With no answers, no card is drawn.</span></p>
+   <div class="actions">
+    <button id="swap" class="cta">⇅ <span lang="zh-CN" class="zh">交换两题顺序</span><span lang="en" class="en">Reverse the order</span></button>
+    <button class="textlink" data-task="tie"><span lang="zh-CN" class="zh">看计分规则</span><span lang="en" class="en">Inspect the rule</span></button>
+   </div>
+  </div>
+  <article class="tally">
+   <div class="line tally-head"><b><span lang="zh-CN" class="zh">本轮小票</span><span lang="en" class="en">Round receipt</span></b><span class="serial">2 / 6</span></div>
+   <div id="vote-lines"></div>
+   <div class="verdict" aria-live="polite"><b id="winning-style"></b><span id="last-vote"></span></div>
+   <p class="cli-label"><span lang="zh-CN" class="zh">在源码目录复算 · Node.js 22+</span><span lang="en" class="en">Replay in a checkout · Node.js 22+</span></p>
+   <div class="command-line"><code id="vote-command"></code><button id="take-votes" class="textlink"><span lang="zh-CN" class="zh">复制</span><span lang="en" class="en">Copy</span></button></div>
+  </article>
+ </div>
+</section>
+
+<section id="seats" class="shell breath">
+ <div class="end-title">
+  <div><span class="eyebrow"><span lang="zh-CN" class="zh">好友翻卡</span><span lang="en" class="en">Room for two</span></span><h2><span lang="zh-CN" class="zh">你是想邀人来答，还是给他看结果？</span><span lang="en" class="en">Invite someone to play or show them the result?</span></h2></div>
+  <p><span lang="zh-CN" class="zh">在自己的结果页点“邀请好友翻卡”。当面玩就把手机递过去，线上玩可以发邀请链接或海报。链接里只有公开编号，朋友看不到你选了哪些答案。</span><span lang="en" class="en">Open “邀请好友翻卡” on your card. Pass over the phone, or send an invitation link or poster. The link carries public card IDs and leaves out your choices.</span></p>
+ </div>
+ <div class="invite-table">
+  <div class="two-guests">
+   <div id="seat-list"></div>
+   <div class="line"><b id="seat-caption"></b><button id="change-seats" class="textlink"><span lang="zh-CN" class="zh">换一对</span><span lang="en" class="en">Switch pair</span> ↻</button></div>
+   <p id="seat-story"></p>
+  </div>
+  <div class="paths">
+   <div class="path">
+    <span class="serial">01</span>
+    <div><h3><span lang="zh-CN" class="zh">请朋友答题</span><span lang="en" class="en">Let a friend answer</span></h3>
+     <p id="invite-story"></p>
+     <a class="cta" id="demo-invite" href="../?with=0055#quiz"><span lang="zh-CN" class="zh">试接邀请</span><span lang="en" class="en">Try the invite</span> ↗</a>
+    </div>
+   </div>
+   <div class="path">
+    <span class="serial">02</span>
+    <div><h3><span lang="zh-CN" class="zh">把两张卡放在一起</span><span lang="en" class="en">Show the two cards together</span></h3>
+     <p><span lang="zh-CN" class="zh">朋友打开就能看到双方的卡。点“生成分享海报”，二维码也会回到这对人物。</span><span lang="en" class="en">Your friend can see both portraits right away. Select “生成分享海报” to make a poster with a QR code that reopens this pair.</span></p>
+     <div class="duo-links"><a class="cta" id="demo-pair" href="../duo/v2/?a=0055&amp;b=0190"><span lang="zh-CN" class="zh">看双人卡</span><span lang="en" class="en">View the pair</span> ↗</a>
+      <a id="demo-old" href="../duo/v1/0055-0190/"><span lang="zh-CN" class="zh">翻旧版卡</span><span lang="en" class="en">View v1</span> ↗</a></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="borrow">
+   <div><h3><span lang="zh-CN" class="zh">给下一次聚会出题</span><span lang="en" class="en">Host your own round</span></h3>
+    <p><span lang="zh-CN" class="zh">打开饭局题，先让大家各自选 A 到 D，再读出分组。换成夜市那一题，看看谁会分工，谁会动手修灯。只记选项，不用收集姓名。</span><span lang="en" class="en">Read out the dinner choices before showing the groups. Switch to the night market and see who coordinates people and who fixes the lights. Keep only the letters, without collecting names.</span></p>
+   </div>
+   <div class="borrow-tools"><button class="cta primary" id="copy-scene"><span lang="zh-CN" class="zh">复制当前试题</span><span lang="en" class="en">Copy this scene</span></button>
+    <button class="textlink" id="ask-scene" data-prompt="dinner"><span lang="zh-CN" class="zh">让 AI 帮我核对选项</span><span lang="en" class="en">Copy an AI review prompt</span></button>
+    <span id="copy-note"></span>
+   </div>
+ </div>
+</section>
+
+<section id="find" class="lab shell">
+<div class="end-title">
+<div><span class="eyebrow"><span lang="zh-CN" class="zh">带走这个例子</span><span lang="en" class="en">Take it with you</span></span>
+<h2 id="heading"></h2></div><p id="introSearch"></p>
+</div>
+<div class="workspace">
+ <div class="sources">
+  <div class="line"><label for="lookup"><span lang="zh-CN" class="zh">查找任务</span><span lang="en" class="en">Find a task</span></label><output id="hits" aria-live="polite"></output></div>
+  <input id="lookup" type="search" autocomplete="off" spellcheck="false">
+  <div id="items"></div>
+ </div>
+ <div class="details">
+  <div id="selection" aria-live="polite"></div>
+  <div class="methods" id="methods"></div>
+  <p id="note"></p>
+  <div class="actions"><a id="visit"></a><button class="cta primary" id="prompt-copy"><span lang="zh-CN" class="zh">复制给 AI 助手</span><span lang="en" class="en">Copy for an assistant</span></button></div>
+  <details id="instructions"><summary><span lang="zh-CN" class="zh">查看提示词和本地命令</span><span lang="en" class="en">See the prompt and local command</span></summary>
+    <p id="prompt"></p>
+    <div class="line"><strong id="runtime"></strong><button id="copy"><span lang="zh-CN" class="zh">复制命令</span><span lang="en" class="en">Copy command</span></button></div>
+    <code id="example"></code>
+  </details>
+  <span id="confirmation" role="status"></span>
+ </div>
+</div>
+</section>
+<section class="references shell" id="use">
+  <div><h3 id="source-title"></h3><p id="source"></p><p id="limits"></p></div>
+  <div><h3><span lang="zh-CN" class="zh">继续使用</span><span lang="en" class="en">Explore further</span></h3><a id="docs"></a><a id="maintain"></a>
+  <details><summary><span lang="zh-CN" class="zh">机器可读文件</span><span lang="en" class="en">Machine-readable files</span></summary><div id="assets"></div></details></div>
+</section>
+</main>
+<footer class="shell"><span id="rights"></span><a href="#top"><span lang="zh-CN" class="zh">回到顶部</span><span lang="en" class="en">Back to top</span> ↑</a></footer>
+<div id="notice" role="status" hidden></div>
+<noscript><p>互动示例需要 JavaScript。<a href="https://github.com/yuxuan6426/CountyUkiyoe-Quiz">README</a></p></noscript>
+</body></html>
